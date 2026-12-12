@@ -135,8 +135,13 @@ exist. Those values live on EAS:
 
 ```bash
 npx eas-cli env:list --environment production
-npx eas-cli env:set --name EXPO_PUBLIC_API_URL --value https://api.riseupai.co   --environment production --visibility plaintext
+npx eas-cli env:set --name EXPO_PUBLIC_API_URL --value https://api.riseupintel.com   --environment production --visibility plaintext
 ```
+
+The API moved to `api.riseupintel.com` on 12 Dec 2026. `api.riseupai.co` keeps
+serving the same deployment in parallel (not a redirect), so builds already
+bundled with the old host keep working. The URL is baked in at BUILD time, so
+only builds made after the EAS variable changes carry the new host.
 
 `eas.json` deliberately carries **no `env` blocks**. A value there silently
 overrides the remote variable of the same name, so keeping any there means two
@@ -156,8 +161,8 @@ and all three move together:
 | Build | API | Clerk instance | App key | Backend `CLERK_JWKS_URL` |
 | --- | --- | --- | --- | --- |
 | `development` | your LAN | `prompt-moose-74.clerk.accounts.dev` | `pk_test_...` | `https://prompt-moose-74.clerk.accounts.dev/.well-known/jwks.json` |
-| `preview` | `api.riseupai.co` | `clerk.riseupai.co` | `pk_live_...` | `https://clerk.riseupai.co/.well-known/jwks.json` |
-| `production` | `api.riseupai.co` | `clerk.riseupai.co` | `pk_live_...` | `https://clerk.riseupai.co/.well-known/jwks.json` |
+| `preview` | `api.riseupintel.com` | `clerk.riseupai.co` | `pk_live_...` | `https://clerk.riseupai.co/.well-known/jwks.json` |
+| `production` | `api.riseupintel.com` | `clerk.riseupai.co` | `pk_live_...` | `https://clerk.riseupai.co/.well-known/jwks.json` |
 
 Both JWKS endpoints are live and serve one RS256 signing key each, under
 distinct instance ids (`ins_3AgU5S9...` for development, `ins_3Bp2g4s...` for
