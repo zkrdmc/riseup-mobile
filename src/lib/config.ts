@@ -23,7 +23,7 @@ function required(name: string, value: string | undefined): string {
 }
 
 export const config = {
-  /** e.g. https://api.riseupai.co, or http://192.168.1.x:8000 in development. */
+  /** e.g. https://api.riseupintel.com, or http://192.168.1.x:8000 in development. */
   apiUrl: required('EXPO_PUBLIC_API_URL', process.env.EXPO_PUBLIC_API_URL),
   clerkPublishableKey: required(
     'EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY',
